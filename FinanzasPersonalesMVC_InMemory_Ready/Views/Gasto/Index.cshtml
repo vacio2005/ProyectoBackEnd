@@ -1,0 +1,45 @@
+@model IEnumerable<FinanzasPersonalesMVC.DTOs.GastoDto>
+
+@{
+    ViewData["Title"] = "Lista de Gastos";
+    var totalGastos = Model.Sum(g => g.Monto);
+}
+
+<h2>Lista de Gastos</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Nuevo Gasto</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Descripcion</td>
+            <td>@item.Monto.ToString("C")</td>
+            <td>@item.Fecha.ToString("g")</td>
+            <td>
+                    <a class="btn btn-sm  btn-primary" asp-action="Details" asp-route-id="@item.Id">Ver</a>
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>@totalGastos.ToString("C")</strong></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>

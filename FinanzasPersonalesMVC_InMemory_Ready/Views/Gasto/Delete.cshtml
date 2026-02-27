@@ -1,0 +1,30 @@
+@model FinanzasPersonalesMVC.DTOs.GastoDto
+
+@{
+    ViewData["Title"] = "Eliminar Gasto";
+}
+
+<h2>Eliminar Gasto</h2>
+
+<div class="alert alert-danger">
+    ¿Estás seguro que querés eliminar este gasto?
+</div>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Descripción</dt>
+        <dd class="col-sm-9">@Model.Descripcion</dd>
+
+        <dt class="col-sm-3">Monto</dt>
+        <dd class="col-sm-9">@Model.Monto.ToString("C")</dd>
+
+        <dt class="col-sm-3">Fecha</dt>
+        <dd class="col-sm-9">@Model.Fecha.ToString("g")</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
